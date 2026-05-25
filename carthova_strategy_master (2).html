@@ -1,0 +1,1413 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=Barlow:wght@300;400;500;600&display=swap');
+
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8D5A0;
+    --gold-pale: #F7F0DC;
+    --obsidian: #1A1612;
+    --obsidian-mid: #2E2820;
+    --obsidian-soft: #3D3530;
+    --sand: #F4EDD8;
+    --sand-mid: #E8D9B8;
+    --terracotta: #C4622D;
+    --teal-med: #1A6B6B;
+    --teal-light: #2A9D8F;
+    --crimson: #8B1A1A;
+    --text-primary: #1A1612;
+    --text-secondary: #5A4E3C;
+    --text-muted: #8A7A65;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Barlow', sans-serif;
+    background: #FAFAF8;
+    color: var(--text-primary);
+  }
+
+  .hero {
+    background: var(--obsidian);
+    padding: 3rem 2.5rem 2.5rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 40px,
+      rgba(201,168,76,0.03) 40px,
+      rgba(201,168,76,0.03) 41px
+    );
+  }
+
+  .hero-badge {
+    display: inline-block;
+    border: 1px solid rgba(201,168,76,0.5);
+    color: var(--gold-light);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    padding: 6px 18px;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 4rem;
+    font-weight: 300;
+    color: var(--gold);
+    letter-spacing: 8px;
+    text-transform: uppercase;
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+
+  .hero-slogan {
+    font-size: 13px;
+    color: rgba(201,168,76,0.6);
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+    font-weight: 300;
+  }
+
+  .hero-desc {
+    font-size: 14px;
+    color: rgba(248,240,220,0.6);
+    max-width: 600px;
+    margin: 0 auto;
+    line-height: 1.8;
+    font-weight: 300;
+  }
+
+  .nav-tabs {
+    background: white;
+    border-bottom: 1px solid #E8E0D0;
+    display: flex;
+    overflow-x: auto;
+    gap: 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .nav-tab {
+    padding: 14px 20px;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    cursor: pointer;
+    white-space: nowrap;
+    color: var(--text-muted);
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+    flex-shrink: 0;
+  }
+
+  .nav-tab:hover { color: var(--text-primary); }
+  .nav-tab.active { color: var(--gold); border-bottom-color: var(--gold); }
+
+  .section {
+    display: none;
+    padding: 2rem 2.5rem;
+  }
+  .section.active { display: block; }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem;
+    font-weight: 400;
+    color: var(--obsidian);
+    margin-bottom: 0.25rem;
+    letter-spacing: 1px;
+  }
+
+  .section-sub {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 2rem;
+    letter-spacing: 0.5px;
+  }
+
+  .divider {
+    width: 48px;
+    height: 2px;
+    background: var(--gold);
+    margin-bottom: 2rem;
+  }
+
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1.25rem; }
+  .grid-4 { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 1rem; }
+
+  .card {
+    background: white;
+    border: 1px solid #E8E0D0;
+    border-radius: 4px;
+    padding: 1.25rem;
+  }
+
+  .card-accent {
+    border-left: 3px solid var(--gold);
+  }
+
+  .card-dark {
+    background: var(--obsidian);
+    border-color: var(--obsidian-soft);
+  }
+
+  .card-gold {
+    background: var(--gold-pale);
+    border-color: #DCC87A;
+  }
+
+  .card-title {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.75rem;
+  }
+
+  .card-h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 0.5rem;
+  }
+
+  .card-body {
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--text-secondary);
+  }
+
+  .stat-block {
+    text-align: center;
+    padding: 1.5rem 1rem;
+  }
+
+  .stat-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.5rem;
+    font-weight: 600;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 0.25rem;
+  }
+
+  .stat-label {
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  .badge {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 2px;
+    margin-bottom: 0.5rem;
+  }
+
+  .badge-gold { background: var(--gold-pale); color: #8A6A20; }
+  .badge-red { background: #FAEAEA; color: #8B1A1A; }
+  .badge-green { background: #EAF5F0; color: #1A6B4A; }
+  .badge-blue { background: #EAF0F5; color: #1A4A6B; }
+
+  .timeline {
+    position: relative;
+    padding-left: 2rem;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 8px;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--gold), var(--sand-mid));
+  }
+
+  .timeline-item {
+    position: relative;
+    margin-bottom: 1.5rem;
+  }
+
+  .timeline-dot {
+    position: absolute;
+    left: -1.75rem;
+    top: 4px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--gold);
+    border: 2px solid white;
+    box-shadow: 0 0 0 1px var(--gold);
+  }
+
+  .timeline-phase {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.25rem;
+  }
+
+  .timeline-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 0.5rem;
+  }
+
+  .list-check {
+    list-style: none;
+    padding: 0;
+  }
+
+  .list-check li {
+    font-size: 13px;
+    color: var(--text-secondary);
+    padding: 5px 0;
+    padding-left: 1.25rem;
+    position: relative;
+    line-height: 1.5;
+    border-bottom: 1px solid #F4EDD8;
+  }
+
+  .list-check li:last-child { border-bottom: none; }
+
+  .list-check li::before {
+    content: '◆';
+    position: absolute;
+    left: 0;
+    color: var(--gold);
+    font-size: 8px;
+    top: 8px;
+  }
+
+  .highlight-box {
+    background: var(--obsidian);
+    padding: 1.5rem;
+    border-radius: 4px;
+    margin-bottom: 1.25rem;
+  }
+
+  .highlight-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    font-weight: 400;
+    color: var(--gold-light);
+    font-style: italic;
+    line-height: 1.6;
+  }
+
+  .funnel-step {
+    background: white;
+    border: 1px solid #E8E0D0;
+    border-left: 4px solid var(--gold);
+    padding: 1rem 1.25rem;
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .funnel-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem;
+    font-weight: 300;
+    color: var(--gold);
+    min-width: 40px;
+    line-height: 1;
+  }
+
+  .funnel-title {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    color: var(--text-primary);
+    margin-bottom: 3px;
+  }
+
+  .funnel-desc {
+    font-size: 12px;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+
+  .progress-bar {
+    background: #F4EDD8;
+    border-radius: 2px;
+    height: 6px;
+    margin-top: 8px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: var(--gold);
+    border-radius: 2px;
+  }
+
+  .table-custom {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+
+  .table-custom th {
+    text-align: left;
+    padding: 8px 12px;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    border-bottom: 1px solid var(--gold);
+  }
+
+  .table-custom td {
+    padding: 10px 12px;
+    border-bottom: 1px solid #F4EDD8;
+    color: var(--text-secondary);
+    vertical-align: top;
+  }
+
+  .table-custom tr:last-child td { border-bottom: none; }
+  .table-custom tr:hover td { background: var(--gold-pale); }
+
+  .pillar {
+    background: var(--obsidian);
+    padding: 1.5rem;
+    border-radius: 4px;
+    text-align: center;
+  }
+
+  .pillar-icon {
+    font-size: 1.5rem;
+    color: var(--gold);
+    margin-bottom: 0.75rem;
+    display: block;
+  }
+
+  .pillar-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    color: var(--gold-light);
+    margin-bottom: 0.5rem;
+  }
+
+  .pillar-desc {
+    font-size: 12px;
+    color: rgba(248,240,220,0.5);
+    line-height: 1.6;
+  }
+
+  .tag {
+    display: inline-block;
+    font-size: 11px;
+    padding: 4px 10px;
+    border: 1px solid #E8E0D0;
+    border-radius: 2px;
+    color: var(--text-secondary);
+    margin: 3px;
+  }
+
+  .tag-gold {
+    border-color: var(--gold);
+    color: #8A6A20;
+    background: var(--gold-pale);
+  }
+
+  .mb-1 { margin-bottom: 1rem; }
+  .mb-2 { margin-bottom: 1.5rem; }
+  .mb-3 { margin-bottom: 2rem; }
+  .mt-1 { margin-top: 1rem; }
+  .mt-2 { margin-top: 1.5rem; }
+  .full-width { grid-column: 1 / -1; }
+
+  .kpi-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: #E8E0D0;
+    border: 1px solid #E8E0D0;
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 1.5rem;
+  }
+
+  .kpi-cell {
+    background: white;
+    padding: 1.25rem;
+    text-align: center;
+  }
+
+  .kpi-value {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem;
+    font-weight: 600;
+    color: var(--gold);
+    line-height: 1;
+  }
+
+  .kpi-desc {
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-top: 4px;
+  }
+
+  .phase-header {
+    background: var(--obsidian);
+    padding: 1rem 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+    border-radius: 4px;
+  }
+
+  .phase-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3rem;
+    font-weight: 300;
+    color: var(--gold);
+    line-height: 1;
+    min-width: 50px;
+  }
+
+  .phase-info h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    color: var(--gold-light);
+    font-weight: 400;
+  }
+
+  .phase-info p {
+    font-size: 12px;
+    color: rgba(248,240,220,0.5);
+    margin-top: 2px;
+  }
+
+  .alert {
+    padding: 1rem 1.25rem;
+    border-radius: 4px;
+    margin-bottom: 1rem;
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  .alert-danger {
+    background: #FDF2F2;
+    border-left: 3px solid #C0392B;
+    color: #6B1A1A;
+  }
+
+  .alert-success {
+    background: #F2FBF6;
+    border-left: 3px solid #1A8A4A;
+    color: #1A4A2A;
+  }
+
+  .alert-gold {
+    background: var(--gold-pale);
+    border-left: 3px solid var(--gold);
+    color: #6A4A10;
+  }
+
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem;
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-badge">Stratégie Complète 2026</div>
+  <h1>CARTHOVA</h1>
+  <div class="hero-slogan">Inspiré par la Grandeur</div>
+  <div class="hero-desc">Blueprint stratégique complet pour construire une marque ecommerce premium scalable inspirée de l'héritage de Carthage, conçue pour conquérir le marché tunisien puis international.</div>
+</div>
+
+<div class="nav-tabs">
+  <div class="nav-tab active" onclick="showTab('marche')">Marché</div>
+  <div class="nav-tab" onclick="showTab('branding')">Branding</div>
+  <div class="nav-tab" onclick="showTab('produits')">Produits</div>
+  <div class="nav-tab" onclick="showTab('funnel')">Tunnel de Vente</div>
+  <div class="nav-tab" onclick="showTab('ads')">Meta & TikTok Ads</div>
+  <div class="nav-tab" onclick="showTab('contenu')">Contenu & UGC</div>
+  <div class="nav-tab" onclick="showTab('roadmap')">Roadmap</div>
+  <div class="nav-tab" onclick="showTab('erreurs')">Erreurs Fatales</div>
+  <div class="nav-tab" onclick="showTab('scaling')">Scaling</div>
+</div>
+
+<!-- MARCHÉ -->
+<div id="marche" class="section active">
+  <div class="section-title">Analyse du Marché</div>
+  <div class="section-sub">Tunisie · Maghreb · International — Potentiel réel & opportunités cachées</div>
+  <div class="divider"></div>
+
+  <div class="kpi-row">
+    <div class="kpi-cell">
+      <div class="kpi-value">12M+</div>
+      <div class="kpi-desc">Internautes tunisiens</div>
+    </div>
+    <div class="kpi-cell">
+      <div class="kpi-value">23%</div>
+      <div class="kpi-desc">Croissance ecommerce/an</div>
+    </div>
+    <div class="kpi-cell">
+      <div class="kpi-value">72%</div>
+      <div class="kpi-desc">Achats mobile</div>
+    </div>
+    <div class="kpi-cell">
+      <div class="kpi-value">5%</div>
+      <div class="kpi-desc">Pénétration ecom (faible = opportunité)</div>
+    </div>
+  </div>
+
+  <div class="grid-2 mb-2">
+    <div class="card card-accent">
+      <div class="card-title">Réalité du marché tunisien</div>
+      <ul class="list-check mt-1">
+        <li>Marché sous-développé mais en forte croissance — les early movers dominent</li>
+        <li>Confiance en crise : 80% des abandons liés à la peur d'être arnaqué</li>
+        <li>Paiement à la livraison (COD) = standard absolu, non-négociable en phase 1</li>
+        <li>Taux de retour élevé (25–40%) si targeting mal configuré</li>
+        <li>Concurrence faible sur le segment premium — opportunité massive</li>
+        <li>La diaspora tunisienne (France, Italie, Canada) = levier international dès le départ</li>
+      </ul>
+    </div>
+    <div class="card card-accent">
+      <div class="card-title">Psychologie consommateur tunisien</div>
+      <ul class="list-check mt-1">
+        <li><strong>Tribal social proof :</strong> "si mes amis l'ont acheté, c'est légitime"</li>
+        <li><strong>Statut social :</strong> achats visibles = signaux de réussite personnelle</li>
+        <li><strong>Méfiance primaire :</strong> lever la méfiance = condition #1 de conversion</li>
+        <li><strong>Prix perçu vs valeur :</strong> le "luxe accessible" surperformes le "pas cher"</li>
+        <li><strong>Sentiment national positif :</strong> un branding tuniso-méditerranéen inspire fierté</li>
+        <li><strong>Urgence sociale :</strong> la peur de rater > le désir de gagner</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="highlight-box mb-2">
+    <div class="highlight-quote">"Le consommateur tunisien en 2026 ne cherche pas le moins cher — il cherche la confiance. La marque qui installe cette confiance en premier possède le marché."</div>
+  </div>
+
+  <div class="grid-3 mb-2">
+    <div class="card">
+      <div class="badge badge-green">Opportunité Majeure</div>
+      <div class="card-h2">Segment Premium Vide</div>
+      <div class="card-body">Aucune marque tunisienne ecommerce ne communique avec les codes d'une marque internationale premium. CARTHOVA peut occuper cet espace vierge totalement.</div>
+    </div>
+    <div class="card">
+      <div class="badge badge-gold">Levier Caché</div>
+      <div class="card-h2">Diaspora + Maghreb</div>
+      <div class="card-body">2M+ Tunisiens en Europe, 50M+ Algériens et Marocains avec fort pouvoir d'achat. Extension naturelle post-validation locale. Cible bilingue FR/AR idéale.</div>
+    </div>
+    <div class="card">
+      <div class="badge badge-blue">Tendance 2026</div>
+      <div class="card-h2">Mobile-First Absolu</div>
+      <div class="card-body">72% des achats se font sur mobile. Un site non-optimisé mobile perd 7 visiteurs sur 10. Vitesse de chargement = facteur conversion #1 en Tunisie.</div>
+    </div>
+  </div>
+
+  <div class="card full-width">
+    <div class="card-title">Matrice Opportunités Maghreb</div>
+    <table class="table-custom mt-1">
+      <thead>
+        <tr>
+          <th>Marché</th>
+          <th>Taille</th>
+          <th>Maturité ecom</th>
+          <th>Concurrence</th>
+          <th>Potentiel CARTHOVA</th>
+          <th>Timing</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Tunisie</strong></td>
+          <td>12M internautes</td>
+          <td>Émergent</td>
+          <td>Faible premium</td>
+          <td>⭐⭐⭐⭐⭐ Base idéale</td>
+          <td>Immédiat</td>
+        </tr>
+        <tr>
+          <td><strong>Maroc</strong></td>
+          <td>30M internautes</td>
+          <td>Intermédiaire</td>
+          <td>Moyenne</td>
+          <td>⭐⭐⭐⭐ Extension naturelle</td>
+          <td>Mois 12–18</td>
+        </tr>
+        <tr>
+          <td><strong>Algérie</strong></td>
+          <td>38M internautes</td>
+          <td>En développement</td>
+          <td>Fragmentée</td>
+          <td>⭐⭐⭐⭐ Volume massif</td>
+          <td>Mois 18–24</td>
+        </tr>
+        <tr>
+          <td><strong>Diaspora EU</strong></td>
+          <td>3M+ Maghrébins</td>
+          <td>Mature</td>
+          <td>Faible niche</td>
+          <td>⭐⭐⭐⭐⭐ Pouvoir d'achat fort</td>
+          <td>Mois 6–12</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- BRANDING -->
+<div id="branding" class="section">
+  <div class="section-title">Architecture de Marque</div>
+  <div class="section-sub">Identité · Positionnement · Stratégie émotionnelle</div>
+  <div class="divider"></div>
+
+  <div class="grid-4 mb-2">
+    <div class="pillar">
+      <span class="pillar-icon">◈</span>
+      <div class="pillar-title">Puissance</div>
+      <div class="pillar-desc">Carthage = empire commercial. Chaque communication doit transmettre l'assurance des grands.</div>
+    </div>
+    <div class="pillar">
+      <span class="pillar-icon">◇</span>
+      <div class="pillar-title">Élégance</div>
+      <div class="pillar-desc">Design épuré, couleurs profondes, typographie sérieuse. Aucune surcharge visuelle.</div>
+    </div>
+    <div class="pillar">
+      <span class="pillar-icon">△</span>
+      <div class="pillar-title">Ambition</div>
+      <div class="pillar-desc">Communiquer la vision long terme. Les clients achètent une histoire, pas un produit.</div>
+    </div>
+    <div class="pillar">
+      <span class="pillar-icon">◉</span>
+      <div class="pillar-title">Confiance</div>
+      <div class="pillar-desc">Chaque touchpoint renforce la crédibilité. Design pro = perception de marque sérieuse.</div>
+    </div>
+  </div>
+
+  <div class="two-col mb-2">
+    <div>
+      <div class="card card-gold mb-1">
+        <div class="card-title">Identité Visuelle Carthova</div>
+        <div class="card-body" style="line-height:2">
+          <strong>Palette :</strong> Noir obsidienne, or profond (#C9A84C), sable méditerranéen<br>
+          <strong>Typographie :</strong> Serif élégant (display) + Sans-serif clean (corps)<br>
+          <strong>Motifs :</strong> Géométrie punique subtile, arches, étoiles à 8 branches<br>
+          <strong>Photography :</strong> Lifestyle aspirationnel, lumière méditerranéenne<br>
+          <strong>Ton :</strong> Confiant, jamais arrogant. Proche, jamais familier.
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">Le Système Émotionnel de Marque</div>
+        <ul class="list-check mt-1">
+          <li><strong>Emotion primaire :</strong> Fierté — "J'appartiens à quelque chose de grand"</li>
+          <li><strong>Emotion secondaire :</strong> Confiance — "Cette marque ne me décevra pas"</li>
+          <li><strong>Emotion tertiaire :</strong> Aspiration — "C'est la marque qui me ressemble"</li>
+          <li>Chaque pub, email, packaging doit activer ces 3 émotions</li>
+        </ul>
+      </div>
+    </div>
+    <div>
+      <div class="card card-accent mb-1">
+        <div class="card-title">Positionnement Différenciant</div>
+        <div class="card-body">
+          <div class="alert alert-gold" style="margin-top:8px">
+            <strong>CARTHOVA n'est pas une boutique.</strong><br>
+            CARTHOVA est une plateforme de commerce ambitieuse qui incarne la renaissance du commerce méditerranéen — comme Carthage l'avait fait 3000 ans avant.
+          </div>
+          <p style="font-size:13px; color:var(--text-secondary); margin-top:8px; line-height:1.7">Ce positionnement crée une moat émotionnelle qu'aucun concurrent classique ne peut copier sans renoncer à son identité propre.</p>
+        </div>
+      </div>
+      <div class="card card-dark">
+        <div class="card-title" style="color:var(--gold-light)">Territoire de Communication</div>
+        <div style="margin-top:8px">
+          <span class="tag" style="border-color:rgba(201,168,76,0.4); color:var(--gold-light); background:rgba(201,168,76,0.08); margin:3px">Commerce Intelligent</span>
+          <span class="tag" style="border-color:rgba(201,168,76,0.4); color:var(--gold-light); background:rgba(201,168,76,0.08); margin:3px">Héritage Moderne</span>
+          <span class="tag" style="border-color:rgba(201,168,76,0.4); color:var(--gold-light); background:rgba(201,168,76,0.08); margin:3px">Vision Long Terme</span>
+          <span class="tag" style="border-color:rgba(201,168,76,0.4); color:var(--gold-light); background:rgba(201,168,76,0.08); margin:3px">Qualité Sélectionnée</span>
+          <span class="tag" style="border-color:rgba(201,168,76,0.4); color:var(--gold-light); background:rgba(201,168,76,0.08); margin:3px">Méditerranée Premium</span>
+          <span class="tag" style="border-color:rgba(201,168,76,0.4); color:var(--gold-light); background:rgba(201,168,76,0.08); margin:3px">Fierté Locale</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card full-width">
+    <div class="card-title">Architecture Brand Voice — Grille de Communication</div>
+    <table class="table-custom mt-1">
+      <thead>
+        <tr><th>Contexte</th><th>Ton exact</th><th>Exemple de message</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Publicité produit</td>
+          <td>Aspirationnel, précis, direct</td>
+          <td>"Ce n'est pas un accessoire. C'est votre nouvelle façon de vous présenter au monde."</td>
+        </tr>
+        <tr>
+          <td>Service client</td>
+          <td>Chaleureux, professionnel, réactif</td>
+          <td>"Chez CARTHOVA, votre satisfaction n'est pas un objectif — c'est notre standard."</td>
+        </tr>
+        <tr>
+          <td>Réseaux sociaux</td>
+          <td>Inspirant, proche, authentique</td>
+          <td>"Carthage n'a pas construit un empire en cherchant la validation. Ni vous."</td>
+        </tr>
+        <tr>
+          <td>Email marketing</td>
+          <td>Exclusif, intime, storytelling</td>
+          <td>"Réservé aux membres CARTHOVA — avant le reste du monde."</td>
+        </tr>
+        <tr>
+          <td>Packaging</td>
+          <td>Poétique, court, mémorable</td>
+          <td>"Fabriqué avec intention. Livré avec ambition."</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- PRODUITS -->
+<div id="produits" class="section">
+  <div class="section-title">Stratégie Produits</div>
+  <div class="section-sub">Sélection intelligente · Catégories scalables · Évolution vers private label</div>
+  <div class="divider"></div>
+
+  <div class="alert alert-gold mb-2">
+    <strong>Principe CARTHOVA :</strong> Ne pas vendre des produits — vendre des solutions à des identités. Chaque produit doit répondre à la question : "Est-ce que ce produit fait sentir mon client plus grand, plus confiant, plus ambitieux ?"
+  </div>
+
+  <div class="grid-3 mb-2">
+    <div class="card card-accent">
+      <div class="badge badge-gold">Phase 1 — Test</div>
+      <div class="card-h2">Catégories Prioritaires</div>
+      <ul class="list-check mt-1">
+        <li>Accessoires lifestyle masculin (montres, portefeuilles, sacs)</li>
+        <li>Soin maison & décoration premium accessible</li>
+        <li>Tech accessories élégants (coques, chargeurs design)</li>
+        <li>Fitness & bien-être aspirationnel</li>
+        <li>Bijoux & accessoires femme positionnés premium</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="badge badge-blue">Critères de Sélection</div>
+      <div class="card-h2">Un Produit Gagnant CARTHOVA</div>
+      <ul class="list-check mt-1">
+        <li>Marge brute min. 60% (prix vente / coût max 3x)</li>
+        <li>Visible sur l'utilisateur ou dans son espace (social proof naturel)</li>
+        <li>Problème clair + solution tangible immédiate</li>
+        <li>Peu de retours possibles (non-alimentaire, non-électronique complexe)</li>
+        <li>Brandable facilement (packaging, étiquette custom possible)</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="badge badge-green">Phase 3 — Private Label</div>
+      <div class="card-h2">Évolution Produit</div>
+      <ul class="list-check mt-1">
+        <li>1 produit héros identifié → commande MOQ 100–500 unités</li>
+        <li>Packaging CARTHOVA custom (boîte noire + gold foil)</li>
+        <li>Insert carte "Inspiré par la Grandeur" dans chaque colis</li>
+        <li>Formulation propriétaire pour cosmétiques/care</li>
+        <li>Certification origine tunisienne/méditerranéenne = différenciation</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card full-width mb-2">
+    <div class="card-title">Matrice Produit — Scoring de Sélection</div>
+    <table class="table-custom mt-1">
+      <thead>
+        <tr><th>Catégorie</th><th>Marge potentielle</th><th>Retour moyen</th><th>Brandabilité</th><th>Viral potential</th><th>Score CARTHOVA</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Accessoires mode H/F</td><td>65–80%</td><td>8–12%</td><td>⭐⭐⭐⭐⭐</td><td>⭐⭐⭐⭐⭐</td><td><strong style="color:var(--gold)">PRIORITÉ 1</strong></td></tr>
+        <tr><td>Décoration premium</td><td>60–75%</td><td>5–8%</td><td>⭐⭐⭐⭐</td><td>⭐⭐⭐⭐</td><td><strong style="color:var(--gold)">PRIORITÉ 1</strong></td></tr>
+        <tr><td>Tech accessories</td><td>50–65%</td><td>6–10%</td><td>⭐⭐⭐⭐</td><td>⭐⭐⭐⭐</td><td><strong>PRIORITÉ 2</strong></td></tr>
+        <tr><td>Fitness lifestyle</td><td>55–70%</td><td>10–15%</td><td>⭐⭐⭐</td><td>⭐⭐⭐⭐⭐</td><td><strong>PRIORITÉ 2</strong></td></tr>
+        <tr><td>Cosmétiques/Care</td><td>70–85%</td><td>3–6%</td><td>⭐⭐⭐⭐⭐</td><td>⭐⭐⭐</td><td><strong>PHASE 2</strong></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="two-col">
+    <div class="card">
+      <div class="card-title">Stratégie Prix — Le "Luxe Accessible"</div>
+      <div class="card-body">
+        <div style="margin-bottom:12px">
+          <div style="font-size:12px; color:var(--text-muted); margin-bottom:4px">Prix d'entrée (crédibilité)</div>
+          <div style="font-size:16px; font-weight:600; color:var(--text-primary)">39–79 TND</div>
+          <div class="progress-bar"><div class="progress-fill" style="width:30%"></div></div>
+        </div>
+        <div style="margin-bottom:12px">
+          <div style="font-size:12px; color:var(--text-muted); margin-bottom:4px">Produits héros (volume principal)</div>
+          <div style="font-size:16px; font-weight:600; color:var(--text-primary)">89–199 TND</div>
+          <div class="progress-bar"><div class="progress-fill" style="width:60%"></div></div>
+        </div>
+        <div>
+          <div style="font-size:12px; color:var(--text-muted); margin-bottom:4px">Premium anchoring (élévation perçue)</div>
+          <div style="font-size:16px; font-weight:600; color:var(--text-primary)">249–499 TND</div>
+          <div class="progress-bar"><div class="progress-fill" style="width:15%"></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">Logistique Tunisie — Modèle Recommandé</div>
+      <ul class="list-check mt-1">
+        <li><strong>Phase 1 :</strong> Dropshipping fournisseurs locaux ou turcs (délai 3–7j)</li>
+        <li><strong>Phase 2 :</strong> Stock tampon 30–50 unités des bestsellers (délai 24–48h)</li>
+        <li><strong>COD obligatoire</strong> + option virement pour clients récurrents</li>
+        <li>Partenariat Aramex / Tunisie Express pour livraison nationale</li>
+        <li><strong>Taux de confirmation :</strong> Viser >65% avec script WhatsApp pro</li>
+        <li>SMS + appel téléphonique = combo confirmation standard</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- FUNNEL -->
+<div id="funnel" class="section">
+  <div class="section-title">Tunnel de Conversion</div>
+  <div class="section-sub">Architecture psychologique · Maximisation du taux de conversion</div>
+  <div class="divider"></div>
+
+  <div class="highlight-box mb-2">
+    <div class="highlight-quote">"Un tunnel de vente n'est pas un chemin technique — c'est une progression émotionnelle. Chaque étape doit réduire la méfiance et amplifier le désir."</div>
+  </div>
+
+  <div class="mb-2">
+    <div class="funnel-step">
+      <div class="funnel-num">01</div>
+      <div>
+        <div class="funnel-title">CAPTURE D'ATTENTION — La pub parfaite (0–3 sec)</div>
+        <div class="funnel-desc">Hook visuel instantané + problème identifiable. Le spectateur doit se reconnaître dans les 2 premières secondes. Pattern interrupt obligatoire : mouvement inattendu, question qui dérange, contraste visuel fort.</div>
+      </div>
+    </div>
+    <div class="funnel-step">
+      <div class="funnel-num">02</div>
+      <div>
+        <div class="funnel-title">LANDING PAGE — Architecture de conversion (Premier clic)</div>
+        <div class="funnel-desc">Hero image aspirationnelle → Bénéfice #1 en 1 phrase → Social proof immédiat (avis, compteur) → CTA principal. Règle : l'utilisateur doit comprendre la proposition de valeur en moins de 5 secondes sans scroller.</div>
+      </div>
+    </div>
+    <div class="funnel-step">
+      <div class="funnel-num">03</div>
+      <div>
+        <div class="funnel-title">PAGE PRODUIT — Persuasion structurée</div>
+        <div class="funnel-desc">Photos multiples haute qualité → Description bénéfices (pas features) → Garanties clairement visibles → Avis authentiques → FAQ anti-objection → Urgence réelle (stock limité/livraison rapide). Cross-sell psychologique : "Les clients qui ont acheté ceci ont aussi..."</div>
+      </div>
+    </div>
+    <div class="funnel-step">
+      <div class="funnel-num">04</div>
+      <div>
+        <div class="funnel-title">CHECKOUT — Réduction friction maximale</div>
+        <div class="funnel-desc">Maximum 2 étapes. Champs minimum (nom, téléphone, adresse). COD en option principale visible. Badge "Paiement sécurisé" + "Livraison garantie" au-dessus du bouton CTA. Bannière livraison gratuite si seuil atteint.</div>
+      </div>
+    </div>
+    <div class="funnel-step">
+      <div class="funnel-num">05</div>
+      <div>
+        <div class="funnel-title">POST-ACHAT — Monétisation & fidélisation</div>
+        <div class="funnel-desc">Page de confirmation avec upsell "Ajoutez ce produit pour 29 TND de plus". Email/SMS de confirmation immédiat. Suivi livraison proactif. Email J+7 demande d'avis + code fidélité. Email J+14 recommandation personnalisée.</div>
+      </div>
+    </div>
+    <div class="funnel-step">
+      <div class="funnel-num">06</div>
+      <div>
+        <div class="funnel-title">RÉTENTION — Le client devient ambassadeur</div>
+        <div class="funnel-desc">Programme VIP CARTHOVA (accès early drops, réductions exclusives). Encouragement partage avec hashtag #CARTHOVA. Système de parrainage. Email anniversaire d'achat. Lifecycle automation complète.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid-3">
+    <div class="card">
+      <div class="card-title">Leviers Psychologiques</div>
+      <ul class="list-check mt-1">
+        <li><strong>Scarcité réelle</strong> (stock affiché, pas fictif)</li>
+        <li><strong>Social proof chiffré</strong> ("847 clients satisfaits")</li>
+        <li><strong>Autorité</strong> (certifications, médias, experts)</li>
+        <li><strong>Réciprocité</strong> (valeur gratuite → achat)</li>
+        <li><strong>Ancrage prix</strong> (prix barré réel, pas gonflé)</li>
+        <li><strong>Garantie sans risque</strong> (retour 14 jours)</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-title">KPIs Tunnel à Viser</div>
+      <ul class="list-check mt-1">
+        <li>CTR pub → LP : <strong>>3%</strong></li>
+        <li>LP → Page produit : <strong>>40%</strong></li>
+        <li>Add to cart : <strong>>8%</strong></li>
+        <li>Checkout initié : <strong>>60%</strong> des ATC</li>
+        <li>Confirmation commande : <strong>>65%</strong></li>
+        <li>ROAS minimum viable : <strong>2.5x</strong></li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-title">Outils Stack Recommandé</div>
+      <ul class="list-check mt-1">
+        <li><strong>Boutique :</strong> Shopify (Premium) ou WooCommerce</li>
+        <li><strong>Landing pages :</strong> PageFly ou GemPages</li>
+        <li><strong>Email :</strong> Klaviyo ou Omnisend</li>
+        <li><strong>Avis :</strong> Judge.me ou Loox</li>
+        <li><strong>Analytics :</strong> Hotjar + GA4 + TikTok Pixel</li>
+        <li><strong>WhatsApp :</strong> WATI ou Respond.io</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ADS -->
+<div id="ads" class="section">
+  <div class="section-title">Stratégie Publicité</div>
+  <div class="section-sub">Meta Ads · TikTok Ads — Architecture de campagnes 2026</div>
+  <div class="divider"></div>
+
+  <div class="two-col mb-2">
+    <div>
+      <div class="phase-header mb-1">
+        <div class="phase-num">M</div>
+        <div class="phase-info">
+          <h3>Meta Ads — Structure Maîtrisée</h3>
+          <p>Facebook + Instagram — Ciblage précis + Retargeting</p>
+        </div>
+      </div>
+      <div class="card mb-1">
+        <div class="card-title">Structure de Campagne Recommandée</div>
+        <ul class="list-check mt-1">
+          <li><strong>CBO Broad :</strong> 1 adset large, 3–5 créatifs différents, laisser l'algo optimiser</li>
+          <li><strong>Interest Testing :</strong> 3 adsets audiences distinctes, même créatif</li>
+          <li><strong>Retargeting Chaud :</strong> Visiteurs 3j / ATC / Vue vidéo 75% → offre urgente</li>
+          <li><strong>LLA 1–3% :</strong> Lookalike de vos clients confirmés</li>
+          <li>Budget initial : 50–100 TND/jour par campagne test</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-title">Créatifs Meta qui Convertissent en 2026</div>
+        <ul class="list-check mt-1">
+          <li><strong>Format héros :</strong> Vidéo UGC 15–30s (native, non-publicitaire)</li>
+          <li><strong>Angle #1 :</strong> Before/After — transformation visible</li>
+          <li><strong>Angle #2 :</strong> Unboxing lifestyle premium (packaging CARTHOVA)</li>
+          <li><strong>Angle #3 :</strong> Témoignage client face caméra authentique</li>
+          <li><strong>Static ads :</strong> Photo produit contextualisée + bénéfice en headline</li>
+        </ul>
+      </div>
+    </div>
+    <div>
+      <div class="phase-header mb-1">
+        <div class="phase-num">T</div>
+        <div class="phase-info">
+          <h3>TikTok Ads — Machine Virale</h3>
+          <p>Organic + Paid — Algorithme de masse</p>
+        </div>
+      </div>
+      <div class="card mb-1">
+        <div class="card-title">Structure TikTok Ads 2026</div>
+        <ul class="list-check mt-1">
+          <li><strong>TopView / In-Feed :</strong> 15s maximum, hook dans 1ère seconde</li>
+          <li><strong>Spark Ads :</strong> Booster les posts organiques performants</li>
+          <li><strong>ROAS target :</strong> commencer broad, puis affiner sur conversions</li>
+          <li>Tester 5–7 créatifs/semaine minimum — TikTok consomme les créatifs vite</li>
+          <li>Budget test minimum : 30–50 USD/jour par groupe d'annonces</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-title">Formats TikTok Gagnants CARTHOVA</div>
+        <ul class="list-check mt-1">
+          <li><strong>"POV" stories :</strong> "POV : tu reçois ta commande CARTHOVA"</li>
+          <li><strong>Transformation rapide :</strong> avant/après en 8 secondes</li>
+          <li><strong>Behind the scenes :</strong> sélection produit, emballage, ambiance marque</li>
+          <li><strong>Challenges de marque :</strong> inciter communauté à recréer</li>
+          <li><strong>Duet & Stitch :</strong> répondre aux commentaires = reach organique</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="card full-width">
+    <div class="card-title">Framework Créatif — La Formule Hook-Body-CTA CARTHOVA</div>
+    <table class="table-custom mt-1">
+      <thead>
+        <tr><th>Élément</th><th>Durée/Rôle</th><th>Formule exacte</th><th>Exemple CARTHOVA</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Hook</strong></td>
+          <td>0–3 sec | Arrêter le scroll</td>
+          <td>Question choc OU statut social OU surprise visuelle</td>
+          <td>"Pourquoi les hommes qui réussissent utilisent tous ça..."</td>
+        </tr>
+        <tr>
+          <td><strong>Problème</strong></td>
+          <td>3–8 sec | Identification</td>
+          <td>Nommer la douleur du persona exactement</td>
+          <td>"Tu en as marre des produits qui font cheap en vrai..."</td>
+        </tr>
+        <tr>
+          <td><strong>Solution</strong></td>
+          <td>8–20 sec | Démonstration</td>
+          <td>Montrer, pas expliquer. Visuel du produit en action</td>
+          <td>[Unboxing + usage + réaction émotionnelle authentique]</td>
+        </tr>
+        <tr>
+          <td><strong>Preuve</strong></td>
+          <td>20–25 sec | Crédibilité</td>
+          <td>Avis client rapide OU chiffre OU garantie</td>
+          <td>"Plus de 1200 clients CARTHOVA en Tunisie"</td>
+        </tr>
+        <tr>
+          <td><strong>CTA</strong></td>
+          <td>25–30 sec | Action</td>
+          <td>Urgence + action simple + levée d'objection</td>
+          <td>"Commande maintenant — livraison 48h, paiement à la réception"</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- CONTENU -->
+<div id="contenu" class="section">
+  <div class="section-title">Contenu & UGC</div>
+  <div class="section-sub">Stratégie éditoriale · TikTok/Instagram · Influenceurs</div>
+  <div class="divider"></div>
+
+  <div class="grid-3 mb-2">
+    <div class="card card-accent">
+      <div class="card-title">Piliers Contenu CARTHOVA</div>
+      <ul class="list-check mt-1">
+        <li><strong>Inspirationnel (30%) :</strong> Citations, visuels ambition, storytelling Carthage</li>
+        <li><strong>Produit (25%) :</strong> Démonstrations, comparatifs, unboxing</li>
+        <li><strong>Social Proof (20%) :</strong> Avis, témoignages, reshares clients</li>
+        <li><strong>Behind Brand (15%) :</strong> Coulisses, sélection produit, équipe</li>
+        <li><strong>Éducatif (10%) :</strong> Conseils lifestyle liés aux produits</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-title">Stratégie UGC — Moteur de Croissance</div>
+      <ul class="list-check mt-1">
+        <li>Insérer dans chaque colis : "Tague-nous et gagne 20 TND"</li>
+        <li>Créer un hashtag officiel #CARTHOVA + #InspiréParLaGrandeur</li>
+        <li>Resharer tous les UGC qualité sur Stories + Feed</li>
+        <li>Contacter les meilleurs créateurs UGC pour contrats récurrents</li>
+        <li>UGC authentique = 3–4x plus de conversion que pub studio</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-title">Stratégie Influenceurs Tunisie</div>
+      <ul class="list-check mt-1">
+        <li><strong>Micro (10K–50K) :</strong> Taux engagement fort, audience locale qualifiée</li>
+        <li><strong>Mid-tier (50K–200K) :</strong> Reach + crédibilité, négocier bartering + %</li>
+        <li>Éviter macro celebrities sauf pour brand awareness avancé</li>
+        <li>Critères : audience TN/DZ/MA, engagement >3%, niche lifestyle/mode</li>
+        <li>Contrat brief détaillé : ton CARTHOVA, mots interdits, obligation CTA</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card full-width mb-2">
+    <div class="card-title">Calendrier Contenu Hebdomadaire — CARTHOVA</div>
+    <table class="table-custom mt-1">
+      <thead>
+        <tr><th>Jour</th><th>Format</th><th>Objectif</th><th>Exemple</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Lundi</td><td>Reel/TikTok Produit</td><td>Conversion directe</td><td>Démonstration produit hero avec hook fort</td></tr>
+        <tr><td>Mardi</td><td>Story Serie</td><td>Engagement communauté</td><td>Q&A, sondage, "swipe up" vers LP</td></tr>
+        <tr><td>Mercredi</td><td>Post Inspirationnel</td><td>Brand equity</td><td>Citation ambition + visuel CARTHOVA branded</td></tr>
+        <tr><td>Jeudi</td><td>UGC Reshare</td><td>Social proof</td><td>Témoignage client avec produit + caption authentique</td></tr>
+        <tr><td>Vendredi</td><td>Behind the scenes</td><td>Humanisation marque</td><td>Sélection produits, emballage, "ce qu'il y a dans votre colis"</td></tr>
+        <tr><td>Samedi</td><td>Offre / Promo</td><td>Vente directe</td><td>Urgence weekend + code promo + CTA clair</td></tr>
+        <tr><td>Dimanche</td><td>Lifestyle / Aspiration</td><td>Identité marque</td><td>Ambiance méditerranéenne, esthétique CARTHOVA</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="highlight-box">
+    <div class="highlight-quote">"Le contenu de CARTHOVA ne doit pas vendre des produits. Il doit vendre une identité. Les gens n'achètent pas ce que vous faites, ils achètent ce que vous représentez."</div>
+  </div>
+</div>
+
+<!-- ROADMAP -->
+<div id="roadmap" class="section">
+  <div class="section-title">Roadmap de Lancement</div>
+  <div class="section-sub">Plan d'exécution 24 mois — De zéro à marque internationale</div>
+  <div class="divider"></div>
+
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="phase-header" style="margin-bottom:0.75rem">
+        <div class="phase-num">01</div>
+        <div class="phase-info">
+          <h3>Fondations & Validation — Mois 1–3</h3>
+          <p>Budget recommandé : 2 000–5 000 TND</p>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">Infrastructure</div>
+          <ul class="list-check">
+            <li>Boutique Shopify configurée + domaine carthova.com</li>
+            <li>Identité visuelle complète (logo, charte, palette)</li>
+            <li>5–8 produits tests sélectionnés (dropshipping local/turc)</li>
+            <li>Comptes TikTok + Instagram + Facebook page CARTHOVA</li>
+            <li>Pixel Meta installé + TikTok Pixel + Google Analytics</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="card-title">Lancement & Validation</div>
+          <ul class="list-check">
+            <li>1ère campagne Meta : 50 TND/jour, 3 créatifs test</li>
+            <li>Contenu organique TikTok : 1 vidéo/jour pendant 30 jours</li>
+            <li>Objectif : identifier 1–2 produits gagnants (ROAS >2.5)</li>
+            <li>Collecter 50+ premiers avis clients</li>
+            <li>Taux de confirmation cible : >60%</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="phase-header" style="margin-bottom:0.75rem">
+        <div class="phase-num">02</div>
+        <div class="phase-info">
+          <h3>Accélération & Scaling — Mois 4–9</h3>
+          <p>Budget recommandé : 8 000–20 000 TND/mois ads</p>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">Scaling Publicitaire</div>
+          <ul class="list-check">
+            <li>Doubler budget sur produits gagnants validés</li>
+            <li>Lancer TikTok Ads + Spark Ads sur meilleurs organics</li>
+            <li>Lookalike audiences 1–2% des premiers acheteurs</li>
+            <li>Email/SMS automation setup complet (Klaviyo)</li>
+            <li>3–5 influenceurs micro-tier signés</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="card-title">Consolidation Marque</div>
+          <ul class="list-check">
+            <li>Stock local sur top 3 produits (50–100 unités)</li>
+            <li>Premier packaging branded CARTHOVA (sachets + insert carte)</li>
+            <li>Programme VIP early access lancé</li>
+            <li>Objectif CA : 20 000–50 000 TND/mois</li>
+            <li>Extension audience Maghreb (Maroc/Algérie) en test</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="phase-header" style="margin-bottom:0.75rem">
+        <div class="phase-num">03</div>
+        <div class="phase-info">
+          <h3>Private Label & Marque Forte — Mois 10–18</h3>
+          <p>Budget : Réinvestissement 40–60% des profits</p>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">Transformation en Vraie Marque</div>
+          <ul class="list-check">
+            <li>1er produit private label CARTHOVA lancé</li>
+            <li>Packaging premium complet (boîte noire, rubans or, insert)</li>
+            <li>Dépôt marque CARTHOVA (INNORPI Tunisie + EUIPO EU)</li>
+            <li>Studio photo/vidéo dédié CARTHOVA</li>
+            <li>Partenariats exclusifs fournisseurs clés</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="card-title">Expansion Marché</div>
+          <ul class="list-check">
+            <li>Lancement officiel Maroc + Algérie</li>
+            <li>Ciblage diaspora tunisienne en France/Italie</li>
+            <li>Boutique multilingue (FR/AR/EN)</li>
+            <li>Objectif CA : 100 000–250 000 TND/mois</li>
+            <li>Équipe : 2–3 employés (SAV, logistique, contenu)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="phase-header" style="margin-bottom:0">
+        <div class="phase-num">04</div>
+        <div class="phase-info">
+          <h3>International & Scale — Mois 19–24+</h3>
+          <p>Vision : Marque méditerranéenne premium internationale</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ERREURS -->
+<div id="erreurs" class="section">
+  <div class="section-title">Erreurs Fatales à Éviter</div>
+  <div class="section-sub">Les pièges qui détruisent les marques ecommerce — analysés et déconstruits</div>
+  <div class="divider"></div>
+
+  <div class="grid-2 mb-2">
+    <div>
+      <div class="alert alert-danger mb-1">
+        <strong>ERREUR #1 — Branding incohérent</strong><br>
+        Changer de ton, de visuel, de positionnement toutes les semaines. La confiance se construit par la répétition. 80% des marques qui échouent n'ont jamais eu d'identité stable sur 6 mois.
+      </div>
+      <div class="alert alert-danger mb-1">
+        <strong>ERREUR #2 — Trop de produits trop tôt</strong><br>
+        50 produits sans bestseller = aucune domination. Il faut 1 produit héros qui performe, puis construire autour. La focalisation bat toujours la dispersion.
+      </div>
+      <div class="alert alert-danger mb-1">
+        <strong>ERREUR #3 — Négliger le SAV</strong><br>
+        Un client mécontent sur les réseaux sociaux tunisiens peut annihiler 10 000 TND de pub. Le SAV proactif (WhatsApp, appel J+2 post-livraison) est un investissement marketing, pas un coût.
+      </div>
+      <div class="alert alert-danger mb-1">
+        <strong>ERREUR #4 — Copier les concurrents</strong><br>
+        Si tu copies, tu es toujours en retard. CARTHOVA doit créer son propre langage visuel et sa propre voix. L'originalité est le seul avantage concurrentiel non-copiable.
+      </div>
+    </div>
+    <div>
+      <div class="alert alert-danger mb-1">
+        <strong>ERREUR #5 — Ignorer les données</strong><br>
+        Prendre des décisions d'achat ou de scaling au feeling. Sans Pixel correctement installé, sans analyse de heat maps, sans A/B testing, tu dépenses aveuglément.
+      </div>
+      <div class="alert alert-danger mb-1">
+        <strong>ERREUR #6 — Ads sans contenu organique</strong><br>
+        Les publicités payées seules créent une dépendance. Sans présence organique forte (TikTok, Instagram), dès que tu coupe les ads, tu n'existes plus.
+      </div>
+      <div class="alert alert-danger mb-1">
+        <strong>ERREUR #7 — Faux prix barrés & manipulation</strong><br>
+        Le consommateur tunisien est méfiant et averti. Un "prix barré" gonflé artificiel détruit la confiance définitivement une fois détecté. La transparence convertit mieux.
+      </div>
+      <div class="alert alert-danger mb-1">
+        <strong>ERREUR #8 — Négliger le mobile</strong><br>
+        Un site qui charge en 5+ secondes sur mobile = 70% de bounce rate. En Tunisie, la connexion mobile est variable. Optimiser pour 3G = prérequis absolu.
+      </div>
+    </div>
+  </div>
+
+  <div class="highlight-box">
+    <div class="highlight-quote">"Les marques qui échouent ne manquent pas de créativité — elles manquent d'exécution cohérente. CARTHOVA doit avoir une identité si forte que même une mauvaise journée publicitaire ne remet pas en question qui elle est."</div>
+  </div>
+</div>
+
+<!-- SCALING -->
+<div id="scaling" class="section">
+  <div class="section-title">Stratégie de Scaling</div>
+  <div class="section-sub">Avantage concurrentiel · Différenciation · Vision internationale</div>
+  <div class="divider"></div>
+
+  <div class="grid-3 mb-2">
+    <div class="card card-accent">
+      <div class="card-title">Avantage Concurrentiel Durable</div>
+      <ul class="list-check mt-1">
+        <li><strong>Marque enregistrée</strong> = protection légale contre les copies</li>
+        <li><strong>Communauté fidèle</strong> = coût d'acquisition client réduit (-60%)</li>
+        <li><strong>Data propriétaire</strong> = liste emails/SMS = actif qui ne dépend pas de Meta</li>
+        <li><strong>Fournisseurs exclusifs</strong> = pricing power et différenciation produit</li>
+        <li><strong>Histoire de marque</strong> irréplicable = Carthage comme ancrage culturel</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-title">Mécanismes de Scaling</div>
+      <ul class="list-check mt-1">
+        <li><strong>Horizontal :</strong> Nouveaux marchés géographiques (Maghreb → diaspora → EU)</li>
+        <li><strong>Vertical :</strong> Monter en gamme avec private label premium</li>
+        <li><strong>Catégorie :</strong> Étendre à nouvelles catégories autour de l'identité CARTHOVA</li>
+        <li><strong>Canal :</strong> Ajouter B2B (cadeaux entreprise, boutiques retail partenaires)</li>
+        <li><strong>Licensing :</strong> À terme, licencier la marque CARTHOVA</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-title">Vision Internationale 2027–2030</div>
+      <ul class="list-check mt-1">
+        <li>Boutique CARTHOVA phygital (pop-up store Tunis, Paris)</li>
+        <li>Collection capsule annuelle avec histoire Carthage</li>
+        <li>Partenariats musées et institutions culturelles méditerranéennes</li>
+        <li>Présence Amazon EU avec gamme private label</li>
+        <li>CARTHOVA comme marque ambassadrice du commerce tunisien global</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="alert alert-success mb-2">
+    <strong>L'avantage ultime de CARTHOVA :</strong> Il n'existe aucune marque ecommerce tunisienne qui incarne l'héritage de Carthage avec les codes d'une marque internationale moderne. Ce positionnement est unique, protégeable et émotionnellement puissant. C'est une forteresse concurrentielle que personne ne peut copier sans renoncer à sa propre identité.
+  </div>
+
+  <div class="card full-width">
+    <div class="card-title">La Promesse Fondamentale — Ce qui fait de CARTHOVA une vraie marque</div>
+    <div style="display:grid; grid-template-columns: 1fr 1fr 1fr; gap:1.25rem; margin-top:1rem">
+      <div style="text-align:center; padding:1.5rem 1rem; background:var(--gold-pale); border-radius:4px">
+        <div style="font-family:'Cormorant Garamond',serif; font-size:2.5rem; color:var(--gold); line-height:1">I</div>
+        <div style="font-size:13px; font-weight:600; color:var(--text-primary); margin:8px 0 4px">IDENTITÉ</div>
+        <div style="font-size:12px; color:var(--text-muted); line-height:1.5">Les clients n'achètent pas un produit — ils rejoignent un mouvement</div>
+      </div>
+      <div style="text-align:center; padding:1.5rem 1rem; background:var(--obsidian); border-radius:4px">
+        <div style="font-family:'Cormorant Garamond',serif; font-size:2.5rem; color:var(--gold); line-height:1">C</div>
+        <div style="font-size:13px; font-weight:600; color:var(--gold-light); margin:8px 0 4px">CONFIANCE</div>
+        <div style="font-size:12px; color:rgba(248,240,220,0.5); line-height:1.5">Chaque interaction renforce la promesse de qualité et de fiabilité</div>
+      </div>
+      <div style="text-align:center; padding:1.5rem 1rem; background:var(--gold-pale); border-radius:4px">
+        <div style="font-family:'Cormorant Garamond',serif; font-size:2.5rem; color:var(--gold); line-height:1">A</div>
+        <div style="font-size:13px; font-weight:600; color:var(--text-primary); margin:8px 0 4px">AMBITION</div>
+        <div style="font-size:12px; color:var(--text-muted); line-height:1.5">CARTHOVA grandit avec ses clients — vers le Maghreb, puis le monde</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+function showTab(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.target.classList.add('active');
+}
+</script>
+</body>
+</html>
